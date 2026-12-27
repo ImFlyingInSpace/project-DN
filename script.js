@@ -238,11 +238,7 @@ function ukazVysledek(r) {
     const vysledek = document.getElementById("vysledek");
     vysledek.textContent = "";
 
-    const znovu = document.createElement("button");
-    znovu.textContent = "Točit znovu";
-    znovu.onclick = tocitKolo;
-
-    vysledek.append(vytvorKartu(r), znovu);
+    vysledek.append(vytvorKartu(r));
     vysledek.hidden = false;
 }
 
