@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project DN</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!--home-->
+        <div id="home" class="stranka">
+            <h1 id="hellooos"></h1>
+            <div class="tlacitka">
+                <button onclick="zobrazStranku('vytvorit')">Vytvořit randíčko</button>
+                <button onclick="zobrazStranku('vybrat')">Vybrat randíčko</button>
+            </div>
+        </div>
+
+        <!--vytvorit-->
+        <div id="vytvorit" class="stranka">
+            <h1>Vytvořit randíčko</h1>
+            <form class="formular" id="formular">
+                <label for="nazev">Název</label>
+                <input type="text" id="nazev">
+                <fieldset>
+                    <legend>Kde?</legend>
+                    <label><input type="radio" name="misto" value="outdoor"> Outdoor</label>
+                    <label><input type="radio" name="misto" value="indoor"> Indoor</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Za kolik?</legend>
+                    <label><input type="radio" name="cena" value="cheap"> Cheap</label>
+                    <label><input type="radio" name="cena" value="fancy"> Fancy</label>
+                    </fieldset>
+
+                <label for="poznamka">Poznámka</label>
+                <textarea id="poznamka" rows="3"></textarea>
+
+                <label for="podpis">Podpis</label>
+                <input type="text" id="podpis">
+                <button type="submit">Uložit</button>
+            </form>
+            <h2></h2>
+            <h2></h2>
+            <button onclick="zobrazStranku('home')">Zpět</button>
+        </div>
+
+        <!--vybrat-->
+        <div id="vybrat" class="stranka">
+            <h1>Vybrat randíčko</h1>
+            <div class="tlacitka">
+                <button onclick="zobrazStranku('listRande'); nactiSeznam()">List</button>
+                <button onclick="zobrazStranku('wheelRande'); nactiKolo()">W(h)eeeee(l)</button>
+            </div>
+            <h2></h2>
+            <h2></h2>
+            <button onclick="zobrazStranku('home')">Zpět</button>
+        </div>
+        <!--list-->
+        <div id="listRande" class="stranka">
+            <h1>Naše randíčka</h1>
+            <div class="tlacitka">
+                <select id="filtrMisto" onchange="filtruj()">
+                    <option value="">Kdekoliv</option>
+                    <option value="outdoor">Outdoor</option>
+                    <option value="indoor">Indoor</option>
+                </select>
+                <select id="filtrCena" onchange="filtruj()">
+                    <option value="">Ať to stojí, co to stojí</option>
+                    <option value="cheap">Cheap</option>
+                    <option value="fancy">Fancy</option>
+                </select>
+                <select id="filtrHotovo" onchange="filtruj()">
+                    <option value="">ALL OF THE DATES</option>
+                    <option value="false">Nenavštíveno</option>
+                    <option value="true">Navštíveno</option>
+                </select>
+            </div>
+            <div id="seznam"></div>
+            <button onclick="zobrazStranku('vybrat')">Zpět</button>
+        </div>
+        <!--wheel-->
+        <div id="wheelRande" class="stranka">
+            <h1>W(h)eeeee(l)</h1>
+                <div class="tlacitka">
+                    <select id="koloMisto" onchange="pripravKolo()">
+                        <option value="">Kdekoliv</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="indoor">Indoor</option>
+                    </select>
+                    <select id="koloCena" onchange="pripravKolo()">
+                        <option value="">Ať to stojí, co to stojí</option>
+                        <option value="cheap">Cheap</option>
+                        <option value="fancy">Fancy</option>
+                    </select>
+                    <select id="koloHotovo" onchange="pripravKolo()">
+                        <option value="">ALL OF THE DATES</option>
+                        <option value="false">Nenavštíveno</option>
+                        <option value="true">Navštíveno</option>
+                    </select>
+                </div>
+            <canvas id="kolo" width="400" height="400"></canvas>
+            <button id="tocit" onclick="tocitKolo()">WEEEEEEEEEEEEEE!!</button>
+            <div id="vysledek" hidden></div>
+                <h2></h2>
+                <h2></h2>
+                <button onclick="zobrazStranku('vybrat')">Zpět</button>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

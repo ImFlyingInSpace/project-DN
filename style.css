@@ -1,0 +1,86 @@
+:root{ --kostka:50px}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><path id='s' d='M0 7C-12-1-7-11 0-4C7-11 12-1 0 7Z' fill='%23e0457b'/></defs><use href='%23s'/><use href='%23s' x='100'/><use href='%23s' y='100'/><use href='%23s' x='100' y='100'/></svg>"),
+      repeating-conic-gradient(#f0e89d 0% 25%, #b3ecb0 0% 50%);
+    background-size: calc(var(--kostka) * 2) calc(var(--kostka) * 2);
+    background-position: center;
+}
+
+.stranka{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+}
+h1{
+    background-color: rgb(255, 231, 251);
+    color: #e0457b;
+    padding: 16px 32px;
+    border-radius: 999px;
+}
+button{
+    font-family: "JetBrains Mono", monospace;
+    background-color: rgb(255, 231, 251);
+    color:#360014;
+    border: 2px solid #e0457b;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.tlacitka{
+    display: flex;
+    gap: 12px;
+}
+.formular{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(320px, 90vw);
+    margin-bottom: 16px;
+    padding: 20px;
+    background: powderblue;
+    border-radius: 16px;
+}
+#seznam {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, 90vw);
+  margin-bottom: 16px;
+}
+
+
+#kolo {
+  max-width: 90vw;
+  margin: 16px 0;
+}
+
+
+#vysledek {
+    background: none;
+    padding: 0;
+}
+
+#vysledek button {
+    display: block;
+    margin: 0 auto;
+}
+.karta {
+  background: rgb(252, 243, 220);
+  border-radius: 16px;
+  padding: 16px;
+}
+#vysledek {
+    width: min(320px, 90vw);
+    margin: 16px 0;
+}
+
+.karta {
+    margin-bottom: 12px;
+}
